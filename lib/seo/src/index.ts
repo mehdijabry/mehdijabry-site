@@ -380,6 +380,69 @@ export function donneesStructurees(chemin: string): unknown {
 // ───────────────────────────── Fabrication de l'en-tête ─────────────────────────────
 
 /** Échappe ce qui part dans un attribut HTML. Les titres contiennent des apostrophes et des tirets cadratins. */
+/**
+ * LES HUIT ADRESSES DE `/work`, ET POURQUOI ELLES VIVENT ICI.
+ *
+ * Elles sont utilisées à DEUX endroits : par la page React
+ * (`pages/work.tsx`), et par le corps de secours que le serveur injecte dans
+ * le HTML avant de l'envoyer (`corpsSecours` plus bas). Les recopier dans les
+ * deux fichiers garantissait qu'ils divergeraient au premier changement
+ * d'adresse — d'où cette liste unique, dans le paquet que les deux importent.
+ *
+ * Toute adresse ajoutée ici apparaît automatiquement des deux côtés.
+ */
+export const LIENS_PROJETS = {
+  pressing90: { href: "https://pressing90.live/", libelle: "Pressing 90′" },
+  pressing90Penalty: {
+    href: "https://pressing90.live/explained/penalty-kick-rules",
+    libelle: "Pressing 90′ — les règles du penalty, point par point",
+  },
+  pressing90Terrain: {
+    href: "https://pressing90.live/explained/football-pitch-size",
+    libelle: "Pressing 90′ — les dimensions d'un terrain selon les Lois du jeu",
+  },
+  pressing90Testeurs: {
+    href: "https://pressing90.live/testeurs",
+    libelle: "Pressing 90′ — devenir testeur de l'application Android",
+  },
+  reconcilpdf: { href: "https://reconcilpdf.online/", libelle: "ReconcilPDF" },
+  preuveqc: { href: "https://preuveqc.ca/", libelle: "Preuve QC" },
+  weakspot: { href: "https://weakspots.app/", libelle: "WeakSpot Finder" },
+  brain2field: { href: "https://brain2field.com/", libelle: "Brain to Field" },
+} as const;
+
+/**
+ * Le corps de secours, injecté par le serveur juste avant `</body>`.
+ *
+ * ── LE PROBLÈME MESURÉ LE 17/12/2026 ────────────────────────────────────
+ * `/work` existe pour créer un chemin d'exploration vers pressing90.live, dont
+ * la Search Console compte 1 326 pages « détectées, jamais explorées ». Mais
+ * le site public est une application React servie en bloc : les liens
+ * n'apparaissent qu'APRÈS l'exécution de 800 ko de JavaScript. Vérifié par
+ * `curl` avec l'agent Googlebot — le HTML servi n'en contenait aucun.
+ *
+ * Google exécute le JavaScript, donc il finit par les voir : c'est ainsi qu'il
+ * avait trouvé les 95 liens de l'ancienne page. Mais ce rendu est mis en file
+ * d'attente, parfois des semaines. Une page dont le SEUL but est d'être un
+ * chemin d'exploration ne peut pas se permettre ce délai.
+ *
+ * ── POURQUOI `<noscript>` ET PAS UN REPLI DANS `#root` ──────────────────
+ * Un repli dans `#root` serait balayé par React au montage, donc visible une
+ * fraction de seconde sur une connexion lente. `<noscript>` ne peut provoquer
+ * AUCUNE régression visuelle, et Googlebot lit le HTML brut avant de rendre :
+ * les liens sont découverts à la première passe au lieu de la seconde.
+ *
+ * Ce n'est pas du camouflage : le contenu est strictement celui que la page
+ * affiche, et il s'adresse d'abord à un visiteur sans JavaScript.
+ */
+export function corpsSecours(chemin: string): string {
+  if (normaliser(chemin) !== "/work") return "";
+  const items = Object.values(LIENS_PROJETS)
+    .map((l) => `      <li><a href="${echapper(l.href)}">${echapper(l.libelle)}</a></li>`)
+    .join("\n");
+  return `  <noscript>\n    <h2>Projets</h2>\n    <ul>\n${items}\n    </ul>\n  </noscript>\n`;
+}
+
 export function echapper(valeur: string): string {
   return valeur
     .replace(/&/g, "&amp;")

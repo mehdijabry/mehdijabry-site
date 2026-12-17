@@ -2,6 +2,12 @@ import { Layout } from "@/components/layout/layout";
 import type { SectionRegle } from "@/components/layout/regle";
 import { FadeIn } from "@/components/ui/fade-in";
 import { useCopy, useLang } from "@/lib/i18n";
+/* LES ADRESSES NE SONT PAS ÉCRITES ICI. Elles vivent dans `@workspace/seo`
+   parce que le serveur en a besoin lui aussi, pour le corps de secours injecté
+   avant `</body>` — sans quoi ces liens n'existeraient qu'après l'exécution de
+   React, et Googlebot ne les verrait qu'à sa seconde passe. Une seule liste,
+   deux consommateurs, aucune dérive possible. */
+import { LIENS_PROJETS as L } from "@workspace/seo";
 
 /**
  * Projets — `/work`, reconstruite le 17/12/2026.
@@ -72,7 +78,7 @@ const PROJETS: Projet[] = [
     id: "pressing90",
     nom: "Pressing 90′",
     hote: "pressing90.live",
-    href: "https://pressing90.live/",
+    href: L.pressing90.href,
     fr: {
       quoi: "Scores en direct, pronostics à cotes réelles et analyses de matchs écrites par un modèle. Trois langues — français, anglais, arabe — et une application Android en test fermé.",
       role: "Conception, développement et exploitation. React et Vite au-dessus de Cloudflare Workers, Supabase pour les comptes, l'application en React Native.",
@@ -107,14 +113,14 @@ const PROJETS: Projet[] = [
     },
     aussi: {
       fr: [
-        { libelle: "Les règles du penalty, point par point", href: "https://pressing90.live/explained/penalty-kick-rules" },
-        { libelle: "Les dimensions d'un terrain selon les Lois du jeu", href: "https://pressing90.live/explained/football-pitch-size" },
-        { libelle: "Devenir testeur de l'application Android", href: "https://pressing90.live/testeurs" },
+        { libelle: "Les règles du penalty, point par point", href: L.pressing90Penalty.href },
+        { libelle: "Les dimensions d'un terrain selon les Lois du jeu", href: L.pressing90Terrain.href },
+        { libelle: "Devenir testeur de l'application Android", href: L.pressing90Testeurs.href },
       ],
       en: [
-        { libelle: "Penalty kick rules, point by point", href: "https://pressing90.live/explained/penalty-kick-rules" },
-        { libelle: "Football pitch dimensions under the Laws of the Game", href: "https://pressing90.live/explained/football-pitch-size" },
-        { libelle: "Become a tester for the Android app", href: "https://pressing90.live/testeurs" },
+        { libelle: "Penalty kick rules, point by point", href: L.pressing90Penalty.href },
+        { libelle: "Football pitch dimensions under the Laws of the Game", href: L.pressing90Terrain.href },
+        { libelle: "Become a tester for the Android app", href: L.pressing90Testeurs.href },
       ],
     },
   },
@@ -122,7 +128,7 @@ const PROJETS: Projet[] = [
     id: "reconcilpdf",
     nom: "ReconcilPDF",
     hote: "reconcilpdf.online",
-    href: "https://reconcilpdf.online/",
+    href: L.reconcilpdf.href,
     fr: {
       quoi: "Rapprochement de relevés bancaires en PDF. Tout le calcul se fait dans le navigateur : aucun relevé ne quitte la machine.",
       role: "Produit complet — le site, une extension Chrome et une application Windows, les trois alignés sur le même moteur de lecture.",
@@ -136,7 +142,7 @@ const PROJETS: Projet[] = [
     id: "preuveqc",
     nom: "Preuve QC",
     hote: "preuveqc.ca",
-    href: "https://preuveqc.ca/",
+    href: L.preuveqc.href,
     fr: {
       quoi: "Assembler photos, textos et bail en un cahier de preuves PDF conforme au Tribunal administratif du logement et aux petites créances — cotes P-1 / D-1 et bordereau compris.",
       role: "Conception et développement. Aperçu gratuit avant paiement.",
@@ -150,7 +156,7 @@ const PROJETS: Projet[] = [
     id: "weakspot",
     nom: "WeakSpot Finder",
     hote: "weakspots.app",
-    href: "https://weakspots.app/",
+    href: L.weakspot.href,
     fr: {
       quoi: "Trouver les mots-clés sur lesquels la concurrence est faible, plutôt que ceux dont le volume est flatteur.",
       role: "Conception et développement.",
@@ -164,7 +170,7 @@ const PROJETS: Projet[] = [
     id: "brain2field",
     nom: "Brain to Field",
     hote: "brain2field.com",
-    href: "https://brain2field.com/",
+    href: L.brain2field.href,
     fr: {
       quoi: "Cabinet de conseil en stratégie, marketing et communication, à Casablanca. Vitrine et facturation.",
       role: "Travail client, publié avec son accord.",

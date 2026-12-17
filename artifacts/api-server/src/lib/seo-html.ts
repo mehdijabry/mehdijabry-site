@@ -1,5 +1,5 @@
 import { readFileSync, statSync } from "node:fs";
-import { enTete, fiche, planDuSite } from "@workspace/seo";
+import { corpsSecours, enTete, fiche, planDuSite } from "@workspace/seo";
 import { logger } from "./logger";
 
 /**
@@ -58,7 +58,19 @@ export function chargerGabarit(cheminIndexHtml: string): Gabarit {
 export async function pagePour(cheminIndexHtml: string, chemin: string): Promise<string> {
   const g = chargerGabarit(cheminIndexHtml);
   if (!g.balise) return g.avant;
-  return g.avant + enTete(chemin) + g.apres;
+  const page = g.avant + enTete(chemin) + g.apres;
+
+  /* LE CORPS DE SECOURS — pour l'instant la seule page concernée est `/work`,
+     et `corpsSecours` rend une chaîne vide partout ailleurs : aucune autre
+     page ne paie quoi que ce soit.
+
+     Pourquoi `</body>` et pas une marque dédiée : le gabarit n'en porte qu'une
+     paire, dans l'en-tête, et en ajouter une seconde obligerait à toucher
+     `index.html` — donc à casser le site si un vieux build ressortait. Si la
+     balise fermante manque, on ajoute à la fin plutôt que de perdre le bloc. */
+  const secours = corpsSecours(chemin);
+  if (!secours) return page;
+  return page.includes("</body>") ? page.replace("</body>", secours + "</body>") : page + secours;
 }
 
 /** `true` quand l'adresse n'existe pas : le serveur répond alors 404 au lieu d'un 200 trompeur. */
