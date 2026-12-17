@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Pricing from "@/pages/pricing";
 import Start from "@/pages/start";
 import About from "@/pages/about";
+import Work from "@/pages/work";
 import Contact from "@/pages/contact";
 import Thanks from "@/pages/thanks";
 import Legal from "@/pages/legal";
@@ -44,6 +45,7 @@ function Router() {
           garderait le chemin vivant aux yeux de Google. */}
       <Route path="/pricing" component={Pricing} />
       <Route path="/start" component={Start} />
+      <Route path="/work" component={Work} />
       <Route path="/about" component={About} />
       {/* Page d'atterrissage de la fiche Google : le courriel en haut (voir pages/contact.tsx) */}
       <Route path="/contact" component={Contact} />

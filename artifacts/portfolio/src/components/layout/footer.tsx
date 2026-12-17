@@ -29,6 +29,7 @@ const COPY = {
     studio: "Studio",
     contact: "Contact",
     pricing: "Tarifs",
+    work: "Projets",
     about: "À propos",
     legal: "Mentions légales",
     cookies: "Cookies et données locales",
@@ -41,6 +42,7 @@ const COPY = {
     studio: "Studio",
     contact: "Contact",
     pricing: "Pricing",
+    work: "Work",
     about: "About",
     legal: "Legal",
     cookies: "Cookies & local data",
@@ -70,6 +72,7 @@ export function Footer() {
             {t.studio}
           </h4>
           <Link href="/pricing">{t.pricing}</Link>
+          <Link href="/work">{t.work}</Link>
           <Link href="/about">{t.about}</Link>
           <Link href="/legal">{t.legal}</Link>
           <button type="button" className="pied-lien" onClick={ouvrir} data-consentement-ouvrir>{t.cookies}</button>

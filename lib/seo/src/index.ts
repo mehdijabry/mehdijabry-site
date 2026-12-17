@@ -105,13 +105,30 @@ export const FICHES: Record<string, Fiche> = {
         "Websites for local businesses in Trois-Rivières and the Mauricie region. Instead of a quote, I deliver a mockup — and the site is live within 48 hours.",
     },
   },
-  /* `/work` A ÉTÉ SUPPRIMÉE LE 21/10/2026, et son retrait d'ici est la moitié
-     qui compte. Mehdi : « je veux que tu caches cette partie maquettes du site,
-     je ne veux pas que quelqu'un accède à une maquette qui porte un nom légal ».
-     Sans fiche, `introuvable()` renvoie vrai : le serveur répond 404 sur
-     `/work`, et le chemin quitte le plan du site. Enlever seulement le lien de
-     la barre aurait laissé la page vivante pour Google et pour quiconque a
-     déjà l'adresse. */
+  /* `/work` EST REVENUE LE 17/12/2026 — MAIS CE N'EST PLUS LA MÊME PAGE.
+     Celle du 21/10 exposait les maquettes de prospects, et Mehdi l'avait fait
+     retirer pour cette raison précise : « je ne veux pas que quelqu'un accède
+     à une maquette qui porte un nom légal ». Cette règle tient toujours, et la
+     nouvelle page n'en montre AUCUNE : uniquement cinq produits dont il
+     possède le nom, plus un client qui a donné son accord.
+
+     Elle revient parce que pressing90.live n'a qu'un seul domaine qui le lie —
+     celui-ci — et que ses 95 liens dataient justement de l'ancienne page, donc
+     ne sont plus servis. Un auto-lien ne transmet presque pas d'autorité, mais
+     il crée un chemin d'exploration, et 1 326 pages attendaient d'être
+     explorées. Voir `pages/work.tsx` pour la mesure complète. */
+  "/work": {
+    titre: "Projets — les produits que j'ai construits et mis en ligne",
+    description:
+      "Pressing 90′, ReconcilPDF, Preuve QC, WeakSpot Finder, Brain to Field. Cinq adresses qui répondent aujourd'hui, ouvertes en un clic — aucune maquette de prospect.",
+    fil: "Projets",
+    plan: { priorite: 0.7, frequence: "monthly" },
+    en: {
+      titre: "Work — the products I have built and shipped",
+      description:
+        "Pressing 90′, ReconcilPDF, Preuve QC, WeakSpot Finder, Brain to Field. Five addresses that answer today, one click away — and no client mockups.",
+    },
+  },
   "/pricing": {
     titre: "Tarifs — 375 $, 790 $ ou 1 290 $, sans surprise",
     description:

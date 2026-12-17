@@ -30,6 +30,7 @@ const COPY = {
     liens: [
       { href: "/", libelle: "Studio" },
       { href: "/pricing", libelle: "Tarifs" },
+      { href: "/work", libelle: "Projets" },
       { href: "/about", libelle: "À propos" },
       { href: "/contact", libelle: "Contact" },
     ],
@@ -41,6 +42,7 @@ const COPY = {
     liens: [
       { href: "/", libelle: "Studio" },
       { href: "/pricing", libelle: "Pricing" },
+      { href: "/work", libelle: "Work" },
       { href: "/about", libelle: "About" },
       { href: "/contact", libelle: "Contact" },
     ],
